@@ -3,6 +3,7 @@ use bevy::prelude::*;
 mod board;
 mod game;
 mod input;
+mod mcp;
 mod moves;
 mod pieces;
 mod ui;
@@ -10,6 +11,7 @@ mod ui;
 use board::BoardPlugin;
 use game::GamePlugin;
 use input::InputPlugin;
+use mcp::McpPlugin;
 use pieces::PiecesPlugin;
 use ui::UiPlugin;
 
@@ -30,6 +32,7 @@ fn main() {
             GamePlugin,
             InputPlugin,
             UiPlugin,
+            McpPlugin,
         ))
         .add_systems(Startup, setup_camera)
         .run();

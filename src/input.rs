@@ -56,8 +56,8 @@ fn handle_mouse_input(
 
         if let Some(mv) = mv {
             execute_move(
-                &mut board,
-                &mut state,
+                board.as_mut(),
+                state.as_mut(),
                 &mv,
                 &mut move_events,
                 &pieces_query,
@@ -92,9 +92,9 @@ fn handle_mouse_input(
     }
 }
 
-fn execute_move(
-    board: &mut ResMut<Board>,
-    state: &mut ResMut<GameState>,
+pub fn execute_move(
+    board: &mut Board,
+    state: &mut GameState,
     mv: &ChessMove,
     move_events: &mut EventWriter<MoveExecutedEvent>,
     pieces_query: &Query<(Entity, &Piece)>,
@@ -103,8 +103,8 @@ fn execute_move(
 ) {
     // Apply to the logical board + state
     let (new_board, new_state) = apply_move(board, state, mv);
-    **board = new_board;
-    **state = new_state;
+    *board = new_board;
+    *state = new_state;
 
     // Remove all piece entities and re-spawn from board state.
     // This is the simplest correct approach: no stale entity vs. board drift.
